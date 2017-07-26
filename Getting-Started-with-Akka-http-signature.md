@@ -99,4 +99,11 @@ publ: scala.util.Try[java.security.PublicKey] = Success(
   public exponent: 65537
 )
 ```
+The .readPublicKeyFrom() function returns a Try of Public/Private key depending on whether the String given can be parsed back to some valid key. If the operation is successful the value of the original key is assigned to the new value in BigInt format.
 
+The user can then save his keys on his local filesystem by using the following ammonite commands:
+
+```scala
+write(wd/"publicKey.pem", RSAKeys.save(pub))
+write(wd/"privateKey.pem", RSAKeys.save(priv))
+```
