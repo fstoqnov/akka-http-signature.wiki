@@ -205,4 +205,8 @@ This will return a String representation of the Pointed Graph in turtle format. 
 ```scala
 @ write(wd/"publicKey.ttl", RSAKeys.save(toTurtle))
 ```
-As is evident, the header is a link, which can be quite difficult to process. Because of this, the user can change it by using a file editor into something simpler like *<#key>*
+As is evident, the header is a link, which can be quite difficult to process. Because of this, the user can change it by using a file editor into something simpler - such as: *<#key>*
+
+### Attaching Public keys to a File/URI
+
+One can use the cp or the mv Ammonite commands to move the public key file into the test_www directory which resides within the rww-play directory. 
