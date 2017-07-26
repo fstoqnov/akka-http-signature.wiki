@@ -107,3 +107,18 @@ The user can then save his keys on his local filesystem by using the following a
 write(wd/"publicKey.pem", RSAKeys.save(pub))
 write(wd/"privateKey.pem", RSAKeys.save(priv))
 ```
+This will save the contents of the key in String format within the file found by following the specified path in .pem files.
+
+### Transforming a Key into a Pointed Graph
+
+In order to transform keys to pointed graphs one must first import java and banana-rdf files in order to resolve the required dependencies.
+
+The banana-rdf declarations required are:
+
+```scala
+import org.w3.banana.binder
+import org.w3.banana.binder.RecordBinder
+implicit val binder = RecordBinder
+val cert = CertPrefix[Rdf]
+
+```
