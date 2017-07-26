@@ -1,4 +1,6 @@
----------------------------Intro and info about the library-----------------------
+## Introduction
+
+The Akka-http-signature library is one, designed to provide access control and a secure web environment. It is programmed in Scala and is designed to be best used in the [Ammonite shell](http://ammonite.io/) 
 
 ## Prerequisites
 
