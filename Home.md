@@ -1,6 +1,14 @@
 ## Introduction
 
-The Akka-http-signature library is one, designed to provide access control and a secure web environment. It is programmed in Scala and is designed to be best used in the [Ammonite shell](http://ammonite.io/) 
+The Akka-http-signature library is one, designed to provide access control and a secure web environment. It is programmed in Scala and is designed to be best used in the [Ammonite shell](http://ammonite.io/). The library uses RSA keys to encrypt messages sent between a client and a server. RSA is one of the oldest encryption algorithm first described in 1977 
+by Ron Rivest, Adi Shamir and Leonard Adleman. 
+
+It is one of the most widely-used public key cryptography algorithm in the world. It can be used to encrypt a message without the need to exchange a private key externally. 
+
+The algorithm works like so: The client can send an encrypted message to the server without any prior exchange of secret keys. Said client just uses that server's public key to encrypt the message and it decrypts it using the private key, which is only known to the server. 
+
+One's public key is visible to everyone and it is used as an address to send to. 
+The private key is known only to the user who owns it and is used to decrypt all messages sent to that user. 
 
 ## Prerequisites
 
