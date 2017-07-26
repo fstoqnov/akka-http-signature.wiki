@@ -55,4 +55,4 @@ pub: java.security.interfaces.RSAPublicKey = Sun RSA public key, 2048 bits
 priv: java.security.interfaces.RSAPrivateKey = sun.security.rsa.RSAPrivateCrtKeyImpl@ffd26868
 ```
 
-This command will generate a Public and Private key pair. 
+This command will generate a Public and Private key pair. As we can see only information about the Public key is being displayed in BigInt notation. The private key will be hidden from view - only the reference memory location will be shown.
