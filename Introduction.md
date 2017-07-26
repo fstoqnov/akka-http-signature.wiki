@@ -1,4 +1,4 @@
----------------------------Into and info about the library-----------------------
+---------------------------Intro and info about the library-----------------------
 
 ## Prerequisites
 
