@@ -13,7 +13,7 @@ One can then import it into their scripts from inside the ammonite shell. The us
 
 ## Making a Key Pair
 
-A key pair is a pair formed from a Public and a Private key - more info on public and private keys ?
+A key pair is a pair formed from a Public and a Private key ----------- (more info on public and private keys ?)
 
 ### Resolving dependencies
 
@@ -34,4 +34,9 @@ import Jena._
 import Jena.ops._
 ```
 
-This will make sure that all of the Ivy dependencies are correctly resolved, getting information from the bblfish.net repository. After that the user must import the 
+This will make sure that all of the Ivy dependencies are correctly resolved, getting information from the bblfish.net repository. After that the user must import the AkkaHttp signature support and the key functionality.
+
+```scala
+import $ivy.`run.cosy::akka-http-signature:0.2-SNAPSHOT`
+import run.cosy.auth.RSAKeys
+``` 
