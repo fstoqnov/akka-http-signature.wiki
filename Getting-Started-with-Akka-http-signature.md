@@ -43,3 +43,5 @@ import run.cosy.auth.RSAKeys
 After that, the user should be able to make a key pair using the imported libraries.
 
 ### Creating and using a key pair
+
+A user can create a key pair using the commands found within the [Akka-http-signature Source code](https://github.com/fstoqnov/akka-http-signature/tree/master/src)
