@@ -15,6 +15,8 @@ One can then import it into their scripts from inside the ammonite shell. The us
 
 A key pair is a pair formed from a Public and a Private key - more info on public and private keys ?
 
+### Resolving dependencies
+
 In order to create this pair, the user must first import several dependencies from inside their ammonite shell.
 
 ```scala
@@ -32,4 +34,4 @@ import Jena._
 import Jena.ops._
 ```
 
-This will make sure that all of the Ivy dependencies are correctly resolved, getting information from the bblfish.net repository
+This will make sure that all of the Ivy dependencies are correctly resolved, getting information from the bblfish.net repository. After that the user must import the 
