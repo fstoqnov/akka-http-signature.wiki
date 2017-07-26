@@ -10,3 +10,26 @@ $ git
 ```
 
 One can then import it into their scripts from inside the ammonite shell. The user should then be able to make a get on their local rww-play and check whether they can access a resource that has access control. This means that the user will need to make themselves a key.
+
+## Making a Key Pair
+
+A key pair is a pair formed from a Public and a Private key - more info on public and private keys ?
+
+In order to create this pair, the user must first import several dependencies from inside their ammonite shell.
+
+```scala
+import coursier.core.Authentication, coursier.MavenRepository
+
+interp.repositories() ++= Seq(MavenRepository(
+  "http://bblfish.net/work/repo/snapshots/"
+  ))
+
+import $ivy.`org.w3::banana-jena:0.8.5-SNAPSHOT`
+import org.w3.banana._
+import org.w3.banana.syntax._
+import org.w3.banana.jena.Jena
+import Jena._
+import Jena.ops._
+```
+
+This will make sure that all of the Ivy dependencies are correctly resolved, getting information from the bblfish.net repository
