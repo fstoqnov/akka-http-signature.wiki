@@ -209,4 +209,14 @@ As is evident, the header is a link, which can be quite difficult to process. Be
 
 ### Attaching Public keys to a File/URI
 
-One can use the cp or the mv Ammonite commands to move the public key file into the test_www directory which resides within the rww-play directory. 
+One can use the cp or the mv Ammonite commands to move the public key file into the test_www directory which resides within the rww-play directory. The process of attaching the file, containing the key to a URI is very similar.
+
+```scala
+@ cp(wd/"publicKey.ttl" , wd/"rww-play"/"test_www"/"pubKey.ttl")
+```
+
+The Akka-http-signature library makes use of symbolic links when accessing the public keys. One can make a symbolic link to their public key file using the following commands in the bash console:
+
+```bash
+$ ln -s pubKey.ttl pubKey
+```
