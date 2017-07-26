@@ -111,14 +111,22 @@ This will save the contents of the key in String format within the file found by
 
 ### Transforming a Key into a Pointed Graph
 
-In order to transform keys to pointed graphs one must first import java and banana-rdf files in order to resolve the required dependencies.
+In order to transform keys to pointed graphs one must first import multiple files in order to resolve the required dependencies.
 
-The banana-rdf declarations required are:
+The org.w3 declarations required are:
 
 ```scala
 import org.w3.banana.binder
 import org.w3.banana.binder.RecordBinder
 implicit val binder = RecordBinder
 val cert = CertPrefix[Rdf]
-
 ```
+Several java imports from java's security and math library are also required for this process:
+
+```scala
+import java.math.BigInteger
+import java.security.KeyFactory
+import java.security.interfaces.RSAPublicKey
+import java.security.spec.RSAPublicKeySpec
+```
+
