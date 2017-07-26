@@ -11,7 +11,7 @@ $ git
 
 One can then import it into their scripts from inside the ammonite shell. The user should then be able to make a get on their local rww-play and check whether they can access a resource that has access control. This means that the user will need to make themselves a key.
 
-## Making a Key Pair
+## The Key Pair
 
 A key pair is a pair formed from a Public and a Private key ----------- (more info on public and private keys ?)
 
@@ -40,3 +40,6 @@ This will make sure that all of the Ivy dependencies are correctly resolved, get
 import $ivy.`run.cosy::akka-http-signature:0.2-SNAPSHOT`
 import run.cosy.auth.RSAKeys
 ``` 
+After that, the user should be able to make a key pair using the imported libraries.
+
+### Creating and using a key pair
