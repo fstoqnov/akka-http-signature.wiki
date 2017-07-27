@@ -221,8 +221,12 @@ The Akka-http-signature library makes use of symbolic links when accessing the p
 ```bash
 $ ln -s pubKey.ttl pubKey
 ```
+### Access Control
 
+Currently in order to manipulate the access control one must manually edit the .acl.ttl file. To do this, one must navigate to the test_www directory (or the server that contains the Key files) and look for the correct file. After that in order to permit access to the , the user must comment out the following:
 
-
-
+```bash
+acl:agentClass <http://xmlns.com/foaf/0.1/Agent>;   =>    #  acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;
+```
+After that, the access to the Key files specified will be restricted. And therefore they will not be usable via the symbolic link created earlier. 
 ***
