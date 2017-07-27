@@ -229,4 +229,5 @@ Currently in order to manipulate the access control one must manually edit the .
 acl:agentClass <http://xmlns.com/foaf/0.1/Agent>;   =>    #  acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;
 ```
 After that, the access to the Key files specified will be restricted. And therefore they will not be usable via the symbolic link created earlier. 
+
 ***
