@@ -16,7 +16,7 @@ One can then import it into their scripts from inside the ammonite shell. The us
 
 ## The Key Pair
 
-The Akka-Http-Signature library uses asymmetrical cryptography. This is a cryptographic system that uses pairs of private and public keys. Public keys can be looked up by anyone and private keys are only known by the owner. Communication is this system is achieved the following way: 
+The Akka-Http-Signature library uses asymmetrical cryptography. As detailed in the [Public-Key cryptography wikipedia page](https://en.wikipedia.org/wiki/Public-key_cryptography) This is a cryptographic system that uses pairs of private and public keys. Public keys can be looked up by anyone and private keys are only known by the owner. Communication is this system is achieved the following way: 
 1. The sender encrypts a message using the public key of the receiver
 1. The receiver gets the message and can decrypt it by using his own private key.
 The message sent can only be decrypted via the private key of the receiver.
@@ -87,7 +87,7 @@ YDS4qExuSVyPHYH2mEOuUTeVcdg7OOHAigjDdI73XtfssBbQyEJrMMjFBgoI+H9nZLDsFGZ81vDa
 oSRBVwIDAQAB"""
 ```
 
-Keys can also be given different references: 
+All keys can be converted from a PEM formatted String back to decimal format. The readPublicKeyFrom() function takes a String in Base64 notation and returns the original value of the key. This means that a public key, saved to a file in PEM format can always be converted back to it's original format by the user at a later point in time.
 
 ```scala
 @ val publ = RSAKeys.readPublicKeyFrom(basePublic)
@@ -108,7 +108,7 @@ write(wd/"privateKey.pem", RSAKeys.save(priv))
 ```
 This will save the contents of the key in String format within the file found by following the specified path in .pem files.
 
-### Transforming a Key into a Pointed Graph
+### Saving a Key to RDF
 
 In order to transform keys to pointed graphs one must first import multiple files in order to resolve the required dependencies.
 
