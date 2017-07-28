@@ -16,7 +16,7 @@ One can then import it into their scripts from inside the ammonite shell. The us
 
 ## The Key Pair
 
-The Akka-Http-Signature library uses asymmetrical cryptography. As detailed in the [Public-Key cryptography wikipedia page](https://en.wikipedia.org/wiki/Public-key_cryptography) This is a cryptographic system that uses pairs of private and public keys. Public keys can be looked up by anyone and private keys are only known by the owner. Communication is this system is achieved the following way: 
+The Akka-Http-Signature library uses asymmetrical cryptography. As detailed in the [Public-Key cryptography wikipedia page](https://en.wikipedia.org/wiki/Public-key_cryptography), this is a cryptographic system that uses pairs of private and public keys. Public keys can be looked up by anyone and private keys are only known by the owner. Communication is this system is achieved the following way: 
 1. The sender encrypts a message using the public key of the receiver
 1. The receiver gets the message and can decrypt it by using his own private key.
 The message sent can only be decrypted via the private key of the receiver.
@@ -108,9 +108,9 @@ write(wd/"privateKey.pem", RSAKeys.save(priv))
 ```
 This will save the contents of the key in String format within the file found by following the specified path in .pem files.
 
-### Saving a Key to RDF
+### Saving a public Key to RDF
 
-In order to transform keys to pointed graphs one must first import multiple files in order to resolve the required dependencies.
+A user can also transform his public keys to an RDF. In order to do this one must first import multiple files in order to resolve the required dependencies.
 
 The org.w3 declarations required are:
 
