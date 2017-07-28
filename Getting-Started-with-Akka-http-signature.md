@@ -224,7 +224,7 @@ $ ln -s pubKey.ttl pubKey
 ```
 ### Access Control
 
-Currently in order to manipulate the access control one can use `curl` and `PATCH`.
+Currently in order to manipulate the access control one can use `curl` and `PATCH` commands [As detailed in the rww-play wiki page](https://github.com/read-write-web/rww-play/wiki/Curl-Interactions).
 
 To demonstrate how access control changes user permitted actions, one can also manually edit the .acl.ttl file. To do this, one must navigate to the test_www directory (or the server that contains the Key files) and look for the correct file. After that in order to permit access to the , the user must comment out the following:
 
