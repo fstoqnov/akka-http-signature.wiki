@@ -16,7 +16,7 @@ One can then import it into their scripts from inside the ammonite shell. The us
 
 ## The Key Pair
 
-The Akka-Http-Signature library uses asymmetrical cryptography. This is a cryptographic system that uses pairs of private and public keys. Public keys can be looked up by anyone and private keys are only known by the owner. Communication is this system is achieved the following way:
+The Akka-Http-Signature library uses asymmetrical cryptography. This is a cryptographic system that uses pairs of private and public keys. Public keys can be looked up by anyone and private keys are only known by the owner. Communication is this system is achieved the following way: \n
 1 - The sender encrypts a message using the public key of the receiver
 2 - The receiver gets the message and can decrypt it by using his own private key.
 The message sent can only be decrypted via the private key of the receiver.
