@@ -3,20 +3,25 @@
 
 ## Running the server
 
-In order to run a local server one must first locally clone the [Read-write-web play repository](https://github.com/read-write-web/rww-play). After that the user must navigate to their local Rww-play directory and run git there. For more information on how to run the server and the exact command used refer to the [Rww-play README page](https://github.com/read-write-web/rww-play).
+In order to run a local server one must first locally clone the [Read-write-web play repository](https://github.com/read-write-web/rww-play). After that the user must navigate to their local Rww-play directory and run sbt there. For more information on how to run the server and the exact command used refer to the [Rww-play README page](https://github.com/read-write-web/rww-play).
 
 Users can also publish on their local Read-write-web play. In order to do this, a user must run the following commands inside the local rww-play directory.
 
 ```bash
-$ git 
+$ sbt 
 > publishLocal
 ```
 
-One can then import it into their scripts from inside the ammonite shell. The user should then be able to make a get on their local rww-play and check whether they can access a resource that has access control. This means that the user will need to make themselves a key.
+One can then import it into their scripts from inside the ammonite shell. The user should then be able to make a GET request on their local rww-play and check whether they can access a resource that has access control. This means that the user will need to make themselves a key.
 
 ## The Key Pair
 
-A key pair is a pair formed from a Public and a Private key ----------- (more info on public and private keys ?)
+The Akka-Http-Signature library uses asymmetrical cryptography. This is a cryptographic system that uses pairs of private and public keys. Public keys can be looked up by anyone and private keys are only known by the owner. Communication is this system is achieved the following way:
+1 - The sender encrypts a message using the public key of the receiver
+2 - The receiver gets the message and can decrypt it by using his own private key.
+The message sent can only be decrypted via the private key of the receiver.
+For this to work, it must be easy for the user to generate a pair of a public and private key. The way this is done is by 
+using the RSA algorithm to generate keys. These keys can be stored in your local file system or attached to a server. The private key should never be shared with anyone as it is the only way for the user to decrypt messages sent to him. This ensures access control is maintained and provides secure communication on the web
 
 ### Resolving dependencies
 
