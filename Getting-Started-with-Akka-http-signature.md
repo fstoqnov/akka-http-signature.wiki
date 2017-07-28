@@ -214,10 +214,9 @@ One can use the `cp` or the `mv` Ammonite commands to move the public key file i
 cp(wd/"publicKey.ttl" , wd/"rww-play"/"test_www"/"pubKey.ttl")
 ```
 
-The rww-play library, which the Akka-http-signature library makes use of, uses symbolic links to indicate default representations of different documents. The Http content negotiation functionality is thus preserved. Http Content negotiation is a mechanism that is used for representing different representations of a resource at the same URI. The user can then specify which is best suited for them. This is quite a complex mechanism and the setup for it can vary greatly between different servers.
+The Rww-play library, which the Akka-http-signature library makes use of, uses symbolic links to indicate default representations of different documents. The Http content negotiation functionality is thus preserved. Http Content negotiation is a mechanism that is used for representing different representations of a resource at the same URI. The user can then specify which is best suited for them. This is quite a complex mechanism and the setup for it can vary greatly between different servers.
 
 One can make a symbolic link to their public key file using the following commands in the bash console:
-
 
 
 ```bash
@@ -225,11 +224,27 @@ $ ln -s pubKey.ttl pubKey
 ```
 ### Access Control
 
-Currently in order to manipulate the access control one must manually edit the .acl.ttl file. To do this, one must navigate to the test_www directory (or the server that contains the Key files) and look for the correct file. After that in order to permit access to the , the user must comment out the following:
+Currently in order to manipulate the access control one can use `curl` and `PATCH`.
+
+To demonstrate how access control changes user permitted actions, one can also manually edit the .acl.ttl file. To do this, one must navigate to the test_www directory (or the server that contains the Key files) and look for the correct file. After that in order to permit access to the , the user must comment out the following:
 
 ```bash
-acl:agentClass <http://xmlns.com/foaf/0.1/Agent>;   =>    #  acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;
+@prefix acl: <http://www.w3.org/ns/auth/acl#> .
+@prefix cert: <http://www.w3.org/ns/auth/cert#> .
+
+[] acl:accessTo <card>, <card.ttl> ;
+   acl:agent <card#me> ;
+#        acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;
+        acl:mode acl:Read .
+
+# we allow authentication on the key too
+<card#me> cert:key <key#> .
+
+
+<> acl:include <.acl> .
 ```
+This allows the user to manipulate access control by simply commenting out `acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;` 
+
 After that, the access to the Key files specified will be restricted. And therefore they will not be usable via the symbolic link created earlier. 
 
 ***
