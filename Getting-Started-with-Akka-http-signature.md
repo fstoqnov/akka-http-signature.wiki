@@ -141,18 +141,17 @@ Finally, after that, the user can create the Cert object that contains the requi
 ```scala
 object Cert {
 
-          implicit val rsaClassUri = classUrisFor[RSAPublicKey](cert.RSAPublicKey)
-          val factory = KeyFactory.getInstance("RSA")
-          val exponent = property[BigInteger](cert.exponent)
-          val modulus = property[Array[Byte]](cert.modulus)
+   implicit val rsaClassUri = classUrisFor[RSAPublicKey](cert.RSAPublicKey)
+   val factory = KeyFactory.getInstance("RSA")
+   val exponent = property[BigInteger](cert.exponent)
+   val modulus = property[Array[Byte]](cert.modulus)
 
-          implicit val binder: PGBinder[Rdf, RSAPublicKey] =
-          pgb[RSAPublicKey](modulus, exponent)(
-            (m, e) => factory.generatePublic(new RSAPublicKeySpec(new BigInteger(m), e)).asInstanceOf[RSAPublicKey],
-            key => Some((key.getModulus.toByteArray, key.getPublicExponent))
-            ) // withClasses rsaClassUri
-
-      }
+   implicit val binder: PGBinder[Rdf, RSAPublicKey] =
+   pgb[RSAPublicKey](modulus, exponent)(
+      (m, e) => factory.generatePublic(new RSAPublicKeySpec(new BigInteger(m), e)).asInstanceOf[RSAPublicKey],
+      key => Some((key.getModulus.toByteArray, key.getPublicExponent))
+             ) // withClasses rsaClassUri
+}
 
 defined object Cert
 
