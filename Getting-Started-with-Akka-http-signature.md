@@ -20,7 +20,7 @@ The Akka-Http-Signature library uses asymmetrical cryptography. As detailed in t
 1. The sender projects a message signed by his own private key 
 2. The message can only be verified by clients that have access to that sender's public key
 
-Because the messages are signed by the sender's private key and can only be verified via that sender's public key - only the intended clients (one that have access to said key) can ever receive the information within the message. This also ensures that the message is not altered in any way as the signature is bound to the original message and verification will fail for any updated version.
+Because the messages are signed by the sender's private key and can only be verified via that sender's public key - only the intended clients (one that have access to said key) can ever receive the information within the message. This also ensures that the message is not changed in any way as the signature is bound to the original message and verification will fail if any alterations have occured.
 
 For this to work, it must be easy for the user to generate a pair of a public and private key. The way this is done is by 
 using the RSA algorithm to generate keys. These keys can be stored in your local file system or attached to a server. The private key should never be shared with anyone as it is the only way for the user to decrypt messages sent to him. This ensures access control is maintained and provides secure communication on the web
