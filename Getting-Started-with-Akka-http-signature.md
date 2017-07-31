@@ -273,9 +273,9 @@ To demonstrate how access control changes user permitted actions, one can also m
 @prefix cert: <http://www.w3.org/ns/auth/cert#> .
 
 
-[] acl:accessTo <card>, <card.ttl> ;
+[] acl:accessTo <pubKey>, <pubKey.ttl> ;
 
-   acl:agent <card#me> ;
+   acl:agent <pubKey#me> ;
 
 #   acl:agent [ cert:key <publicKey#key> ];
 
