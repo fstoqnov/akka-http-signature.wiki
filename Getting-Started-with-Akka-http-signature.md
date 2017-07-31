@@ -292,4 +292,11 @@ This allows the user to manipulate access control by simply commenting out `acl:
 
 After that, the access to the Key files specified will be restricted. And therefore they will not be usable via the symbolic link created earlier. 
 
+If one attempts to do so, via curl for example, they will be presented with the following error message: 
+
+```bash
+$ curl -i -k https://localhost:8443/2013/pubKey.acl
+
+curl: (7) Couldn't connect to server
+```
 ***
