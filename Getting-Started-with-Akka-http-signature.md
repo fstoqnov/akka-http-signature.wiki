@@ -16,7 +16,7 @@ One can then import it into their scripts from inside the ammonite shell. The us
 
 ## The Key Pair
 
-The Akka-Http-Signature library uses asymmetrical cryptography. As detailed in the [Public-Key cryptography wikipedia page](https://en.wikipedia.org/wiki/Public-key_cryptography), this is a cryptographic system that uses pairs of private and public keys. The library uses them to form Digital Signatures. In such a system public keys can be looked up by anyone and private keys are only known by the owner. Communication is this system is achieved the following way : 
+The Akka-Http-Signature library uses asymmetrical cryptography. As detailed in the [Public-Key cryptography wikipedia page](https://en.wikipedia.org/wiki/Public-key_cryptography), this is a cryptographic system that uses pairs of private and public keys. The library uses them to form Digital Signatures. In such a system public keys can be looked up by anyone and private keys are only known by their owner. Communication is this system is achieved the following way : 
 1. The sender projects a message signed by his own private key 
 2. The message can only be verified by clients that have access to that sender's public key
 
