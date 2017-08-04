@@ -1,26 +1,27 @@
 
+
 ***
 
-## Running the server
+## Introduction
 
-In order to run a local server one must first locally clone the [Read-write-web play repository](https://github.com/read-write-web/rww-play). After that the user must navigate to their local Rww-play directory and run sbt there. For more information on how to run the server and the exact command used refer to the [Rww-play README page](https://github.com/read-write-web/rww-play).
+The Akka-Http Signature library is used to enforse access control and security accross the web. It is an improvement on other well-known authentification methods such as the [Basic Access Authentification](https://www.wikiwand.com/en/Basic_access_authentication). Compared to it the Akka-http signature is easier to use as the public private key pair which the library uses are automatically generated and easily stored on a web server or a local file system. 
 
-Users can also publish on their local Read-write-web play. In order to do this, a user must run the following commands inside the local rww-play directory.
+Unlike passwords used in normal Passowrd authentfication strategies - the public and private key pair is almost impossible to replicate -making the authentification legitimate and the connection completely secure.
 
-```bash
-$ sbt 
-> publishLocal
-```
+One can generate these keys easily - as described in the following section. After that, the generated keys can be represented in different formats and stored on a local file system or attached to a web server.
 
-One can then import it into their scripts from inside the ammonite shell. The user should then be able to make a GET request on their local rww-play and check whether they can access a resource that has access control. This means that the user will need to make themselves a key.
+The user can also run the rww-play web server and manipulate the access control of the files containing the keys which will allow for safe and secure storage of the key pair.
+
 
 ## The Key Pair
 
 The Akka-Http-Signature library uses asymmetrical cryptography. As detailed in the [Public-Key cryptography wikipedia page](https://en.wikipedia.org/wiki/Public-key_cryptography), this is a cryptographic system that uses pairs of private and public keys. The library uses them to form Digital Signatures. In such a system public keys can be looked up by anyone and private keys are only known by their owner. Communication is achieved the following way : 
-1. The sender projects a message signed by his own private key 
-2. The message can only be verified by clients that have access to that sender's public key
+1. The sender sends a message with a header that is signed by his own private key 
+2. The server then receives the message and uses the sender's public key to verify that sender's identity
 
-Because the messages are signed by the sender's private key and can only be verified via that sender's public key - only the intended clients (one that have access to said key) can ever receive the information within the message. This also ensures that the message is not changed in any way as the signature is bound to the original message and verification will fail if any alterations have occured.
+Because the messages have headers that are signed by the sender's private key and can only be verified via that sender's public key, and that public key is known to the server, the sender's identity can always be verified using it. This ensures a secure connection as all senders' identities can be verified when receiving messages. 
+
+With the right signature, this cryptographic system can also ensure that the message is not changed in any way as the signature is bound to the original message and verification will fail if any alterations have occured. For more information on the matter, one can see the [Request for Comments Wiki page](https://en.wikipedia.org/wiki/Request_for_Comments)
 
 For this to work, it must be easy for the user to generate a pair of a public and private key. The way this is done is by 
 using the RSA algorithm to generate keys. These keys can be stored in your local file system or attached to a server. The private key should never be shared with anyone as it is the only way for the user to decrypt messages sent to him. This ensures access control is maintained and provides secure communication on the web
@@ -228,7 +229,7 @@ import org.w3.banana.jena.Jena
 One can then represent the rdf of the key in turtle format: 
 
 ```scala
-@ val toTurtle = turtleWriter.asString(finalKeyPGGraph.graph,"").get
+@ val toTurtle = turtleWriter.asString(finalKeyPGGraph ,"").get
 
 toTurtle: String = """<#key>  <http://www.w3.org/ns/auth/cert#exponent>
                 65537 ;
@@ -239,7 +240,7 @@ toTurtle: String = """<#key>  <http://www.w3.org/ns/auth/cert#exponent>
 This will return a String representation of the Pointed Graph in turtle format. This representation can also be saved on your local file system like so:
 
 ```scala
-write(wd/"publicKey.ttl", RSAKeys.save(toTurtle))
+write(wd/"publicKey.ttl", toTurtle)
 ```
 
 ----------------------------
@@ -263,11 +264,25 @@ To create a symbolic link, one can make a symbolic link to their public key file
 ```bash
 $ ln -s pubKey.ttl pubKey
 ```
-### Access Control
 
-Currently in order to manipulate the access control one can use `curl` and `PATCH` commands [As detailed in the rww-play wiki page](https://github.com/read-write-web/rww-play/wiki/Curl-Interactions).
+## Running the server
 
-To demonstrate how access control changes user permitted actions, one can also manually edit the .acl.ttl file. To do this, one must navigate to the test_www directory (or the server that contains the Key files) and look for the correct file. After that in order to permit access to the , the user must comment out the following:
+In order to run a local server one must first locally clone the [Read-write-web play repository](https://github.com/read-write-web/rww-play). After that the user must navigate to their local Rww-play directory and run sbt there. For more information on how to run the server and the exact command used refer to the [Rww-play README page](https://github.com/read-write-web/rww-play).
+
+Users can also publish on their local Read-write-web play. In order to do this, a user must run the following commands inside the local rww-play directory.
+
+```bash
+$ sbt 
+> publishLocal
+```
+
+One can then import it into their scripts from inside the ammonite shell. The user should then be able to make a GET request on their local rww-play and check whether they can access a resource that has access control. This means that the user will need to make themselves a key.
+
+## Access Control
+
+Currently in order to manipulate the access control one can use either `curl` and `PATCH` commands, [As detailed in the rww-play wiki page](https://github.com/read-write-web/rww-play/wiki/Curl-Interactions), or edit files manually using a text editor.
+
+To demonstrate how access control changes user permitted actions, we will show how to manually edit the .acl.ttl file. To do this, one must navigate to the test_www directory (or the server that contains the Key files) and look for the correct file. After that in order to permit access to the , the user must comment out the `acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;`. This expression gives everyone permission to access this file and by commenting it out the user makes sure access is restricted only to them.
 
 ```bash
 @prefix acl: <http://www.w3.org/ns/auth/acl#> . 
@@ -280,11 +295,9 @@ To demonstrate how access control changes user permitted actions, one can also m
 
 #   acl:agent [ cert:key <publicKey#key> ];
 
-	acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;
+#	acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;
 
 	acl:mode acl:Read .
-
-
 
 <> acl:include <.acl> .
 ```
@@ -293,11 +306,43 @@ This allows the user to manipulate access control by simply commenting out `acl:
 
 After that, the access to the Key files specified will be restricted. And therefore they will not be usable via the symbolic link created earlier. 
 
-If one attempts to do so, via curl for example, they will be presented with the following error message: 
+If one now restarts the server and attempts to access the files, via curl for example, they will be presented with the following error message: 
 
 ```bash
-$ curl -i -k https://localhost:8443/2013/pubKey.acl
+$ curl -i -k https://localhost:8443/2013/pubKey
 
-curl: (7) Couldn't connect to server
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+Content-Length: 1093
+
+could not find actor for Actor[akka://rww/user/rootContainer/card]rww.ldp.LDPExceptions$ResourceDoesNotExist: could not find actor for Actor[akka://rww/user/rootContainer/card]
+        at rww.ldp.actor.RWWActorSystemImpl$$anonfun$3$$anon$1$$anonfun$receive$1.applyOrElse(RWWActorSystemImpl.scala:94)
+        at akka.actor.Actor$class.aroundReceive(Actor.scala:467)
+        at rww.ldp.actor.RWWActorSystemImpl$$anonfun$3$$anon$1.aroundReceive(RWWActorSystemImpl.scala:89)
+        at akka.actor.ActorCell.receiveMessage(ActorCell.scala:516)
+        at akka.actor.ActorCell.invoke(ActorCell.scala:487)
+        at akka.dispatch.Mailbox.processMailbox(Mailbox.scala:238)
+        at akka.dispatch.Mailbox.run(Mailbox.scala:220)
+        at akka.dispatch.ForkJoinExecutorConfigurator$AkkaForkJoinTask.exec(AbstractDispatcher.scala:397)
+        at scala.concurrent.forkjoin.ForkJoinTask.doExec(ForkJoinTask.java:260)
+        at scala.concurrent.forkjoin.ForkJoinPool$WorkQueue.runTask(ForkJoinPool.java:1339)
+        at scala.concurrent.forkjoin.ForkJoinPool.runWorker(ForkJoinPool.java:1979)
+        at scala.concurrent.forkjoin.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:107)
 ```
+## Certificate Authority
+
+We have now shown how to use public and private keys to verify the identity of the user. But often we also want to let the user be able to confirm the identity of the server they are connecting to as well. This can be done through Certificate Authority. The user can view this on the rww-play server as it makes a CA for the locally hosted server.
+
+In order to test whether this functionality works, one first has to save rww-play's certificate locally by using the following command after the server has been run: 
+
+```bash
+$ keytool -printcert -sslserver localhost:8443 -rfc > ~/.keys/localhost_8443.crt
+```
+In the real world there tends to be a constant communication between the server and its clients so one doesn't have to retrieve the Certificate manually but for the purpose of this guide we will get that certificate in bash and store it in a file.
+
+The above command will retrieve the certificate and store it in a .crt file within the .keys directory, located in the current home directory for the user's system. For more information on SSL, one can refer to the [Quick start to WS SSL guide](http://typesafehub.github.io/ssl-config/WSQuickStart.html#obtain-the-root-ca-certificate).
+
+After that, the user can run the getTest script from within ammonite in order to verify the identity of the local server.
+
+
 ***
