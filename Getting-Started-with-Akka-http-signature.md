@@ -5,7 +5,7 @@
 
 ## Introduction
 
-The Akka-Http Signature library is used to enforse access control and security accross the web. It is an improvement on other well-known authentification methods such as the [Basic Access Authentification](https://www.wikiwand.com/en/Basic_access_authentication). Compared to it the Akka-http signature is easier to use as the public private key pair which the library uses are automatically generated and easily stored on a web server or a local file system. 
+The Akka-Http Signature library is used to enforce access control and security accross the web. It is an improvement on other well-known authentification methods such as the [Basic Access Authentification](https://www.wikiwand.com/en/Basic_access_authentication). Compared to it the Akka-http signature is easier to use as the public private key pair which the library uses are automatically generated and easily stored on a web server or a local file system. 
 
 Unlike passwords used in normal Passowrd authentfication strategies - the public and private key pair is almost impossible to replicate -making the authentification legitimate and the connection completely secure.
 
