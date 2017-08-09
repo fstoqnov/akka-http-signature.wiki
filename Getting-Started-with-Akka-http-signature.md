@@ -1,13 +1,11 @@
 
-
-
 ***
 
 ## Introduction
 
-The Akka-Http Signature library is used to enforce access control and security accross the web. It is an improvement on other well-known authentification methods such as the [Basic Access Authentification](https://www.wikiwand.com/en/Basic_access_authentication). Compared to it the Akka-http signature is easier to use as the public private key pair which the library uses are automatically generated and easily stored on a web server or a local file system. 
+The Akka-Http Signature library is used to enforce access control and security across the web. It is an improvement on other well-known authentification methods such as the [Basic Access Authentification](https://www.wikiwand.com/en/Basic_access_authentication). In comparison the Akka-http signature is easier to use as the public private key pair which the library uses are automatically generated and easily stored on a web server or a local file system. 
 
-Unlike passwords used in normal Passowrd authentfication strategies - the public and private key pair is almost impossible to replicate -making the authentification legitimate and the connection completely secure.
+Unlike passwords used in normal Password authentfication strategies - the public and private key pair is almost impossible to replicate -making the authentification legitimate and the connection completely secure.
 
 One can generate these keys easily - as described in the following section. After that, the generated keys can be represented in different formats and stored on a local file system or attached to a web server.
 
@@ -22,7 +20,7 @@ The Akka-Http-Signature library uses what is known as asymmetrical cryptography.
 
 Because the messages have headers that are signed by the sender's private key and can only be verified via that sender's public key, and that public key is known to the server, the sender's identity can always be verified using it. This ensures a secure connection as all senders' identities can be verified when receiving messages. 
 
-With the right signature, this cryptographic system can also ensure that the message is not changed in any way as the signature is bound to the original message and verification will fail if any alterations have occured. For more information on the matter, one can see the [Request for Comments Wiki page](https://en.wikipedia.org/wiki/Request_for_Comments)
+With the right signature, this cryptographic system can also ensure that the message is not changed in any way as the signature is bound to the original message and verification will fail if any alterations have occurred. For more information on the matter, one can see the [Request for Comments Wiki page](https://en.wikipedia.org/wiki/Request_for_Comments)
 
 For this to work, it must be easy for the user to generate a pair of a public and private key. The way this is done is by 
 using the RSA algorithm to generate keys. These keys can be stored in your local file system or attached to a server. The private key should never be shared with anyone as it is the only way for the user to decrypt messages sent to him. This ensures access control is maintained and provides secure communication on the web
@@ -67,7 +65,7 @@ pub: java.security.interfaces.RSAPublicKey = Sun RSA public key, 2048 bits
 priv: java.security.interfaces.RSAPrivateKey = sun.security.rsa.RSAPrivateCrtKeyImpl@ffd26868
 ```
 
-This command will generate a Public and Private key pair. As we can see only information about the Public key is being displayed in decimal notation. The private key will be hidden from view - only the reference memory location will be shown.
+This command will generate a Public and Private key pair. As evident, only information about the Public key is being displayed in decimal notation. The private key will be hidden from view - only the reference memory location will be shown.
 
 From here many different representations can be shown of the modulus of the key.
 For example, the keys' moduli can also be displayed in hexadecimal format:
@@ -212,7 +210,7 @@ write(wd/"publicKey.ttl", toTurtle)
 
 ### Attaching Public keys to a File/URI
 
-The most efficient way to attach a public key to a server is by using the httpMethods.sc script which can be found in the [Read-write-web/Banana-wiki github repository](https://github.com/read-write-web/banana-wiki). This script makes use of the solid-server POST definition. That way the user can use the postLocal() and postLocalGood() functions to pubish his public key on a web and local server respectively.
+The most efficient way to attach a public key to a server is by using the httpMethods.sc script which can be found in the [Read-write-web/Banana-wiki github repository](https://github.com/read-write-web/banana-wiki). This script makes use of the solid-server POST definition. That way the user can use the postLocal() and postLocalGood() functions to publish his public key on a web and local server respectively.
 
 ```scala
 ()Code but errors not resolved
@@ -321,7 +319,7 @@ After that, the user can run the getTest script from within ammonite in order to
 import $exec.$
 ```
 
-Currently if the user runs the getTest script they may be presented with SSL Warnings. For more information on the matter one can look at the [Debugging SSL Connections Help page](https://typesafehub.github.io/ssl-config/DebuggingSSL.html).
+Currently, if the user runs the getTest.sc script they may be presented with SSL Warnings. For more information on the matter one can look at the [Debugging SSL Connections Help page](https://typesafehub.github.io/ssl-config/DebuggingSSL.html).
 
 This will add the CA of the localhost to the user's trust store and it will be recognised by the client that the user is running.
 
