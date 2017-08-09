@@ -44,7 +44,7 @@ import Jena._
 import Jena.ops._
 ```
 
-This will make sure that all of the Ivy dependencies are correctly resolved, getting information from the bblfish.net repository. After that the user must import the AkkaHttp signature support and the key functionality.
+This will make sure that all of the Ivy dependencies are correctly resolved, getting information from the bblfish.net repository. After that the user must import the Akka-http signature support and the key functionality.
 
 ```scala
 import $ivy.`run.cosy::akka-http-signature:0.2-SNAPSHOT`
