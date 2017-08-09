@@ -138,7 +138,7 @@ import run.cosy.solid.client.Web._
 import java.security.interfaces.RSAPublicKey
 ```
 
-Finally, after that, the user can [marshal (de-serialise)](http://doc.akka.io/docs/akka-http/10.0.9/scala/http/common/unmarshalling.html#unmarshalling) the public key String collected from the .pem file in located within the .keys directory. Different software can make use of this key at different times so it needs to be stored in a readily available form
+Finally, the user can [marshal (de-serialise)](http://doc.akka.io/docs/akka-http/10.0.9/scala/http/common/unmarshalling.html#unmarshalling) the public key String collected from the .pem file in located within the .keys directory. Different software can make use of this key at different times so it needs to be stored in a readily available form.
 
 ```scala
 @ val pubStr = read(home/".keys"/"pubKey.pem")
@@ -152,7 +152,7 @@ hHhTWQIDAQAB"""
 
 ```
 
-After this all dependencies should be resolved and the user will be able to transform the keys into a Pointed Graph using the following code - one can always add more specifics and attributed to make turn this into a function.
+At this stage all dependencies should be resolved. The user will be able to transform the keys into a Pointed Graph using the following code - one can always add more specifics and attributes to turn this into a proper function.
 
 ```scala
 @  def pubKeyPG = {	
@@ -163,7 +163,7 @@ After this all dependencies should be resolved and the user will be able to tran
 
 defined function pubKeyPG
 ```
-After that the user can simply call said function to get a pointed graph:
+Next, the user can simply call said function to get a pointed graph:
 
 ```scala
 @ val keyGraph = pubKeyPG
@@ -181,7 +181,7 @@ graph: Jena#Graph =  {#key @http://www.w3.org/1999/02/22-rdf-syntax-ns#type http
 ```
 As evident, the pointer of this graph uses the relative URL "#key" as its identifier. This is useful as it allows the parties that have access to the public key easier access to that information. It is also convenient as, when dealing with the access control one can use this identifier to make sure the .acl agents are linked to this specific key file.
 
-The user can transform his key graph into a one of several well-known formats before publishing it on the server. One such format is turtle. In order to do that however, more external libraries are required:
+The user can transform his key graph into a one of several well-known formats before publishing it on the server. One such format is turtle. In order to do so more external libraries are required:
 
 ```scala
 import org.w3.banana._
@@ -222,13 +222,13 @@ One can use the `cp` or the `mv` Ammonite commands to move the public key file i
 cp(wd/"publicKey.ttl" , wd/"rww-play"/"test_www"/"pubKey.ttl")
 ```
 
-The Rww-play web server, which the Akka-http-signature library makes use of, uses symbolic links to indicate default representations of different documents. The Http content negotiation functionality is thus preserved. Http Content negotiation is a mechanism that is used for representing different representations of a resource at the same URI. The user can then specify which is best suited for them. 
+The Rww-play web server, which the Akka-http-signature library makes use of, uses symbolic links to indicate default representations of different documents. The Http content negotiation functionality is thus preserved. Http content negotiation is a mechanism that is used for representing different representations of a resource at the same URI. The user can then specify which is best suited for them. 
 
 Content negotiation is preserved because the user can link to files without specifically addressing them via their original name by using these symbolic links. This makes it possible for links to be followed both on the file system and on the web in the same way. 
 
 This can be quite a complex mechanism and the setup for it can vary greatly between different servers.
 
-To create a symbolic link, one can make a symbolic link to their public key file using the following commands in the bash console:
+To gain access to their key, one can create a symbolic link to their public key file using the following commands in the bash console:
 
 ```bash
 $ ln -s pubKey.ttl pubKey
@@ -251,7 +251,7 @@ One can then import it into their scripts from inside the ammonite shell. The us
 
 Currently in order to manipulate the access control one can use either `curl` and `PATCH` commands, [As detailed in the rww-play wiki page](https://github.com/read-write-web/rww-play/wiki/Curl-Interactions), or edit files manually using a text editor.
 
-To demonstrate how access control changes user permitted actions, we will show how to manually edit the .acl.ttl file. To do this, one must navigate to the test_www directory (or the server that contains the Key files) and look for the correct file. After that in order to permit access to the , the user must comment out the `acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;`. This expression gives everyone permission to access this file and by commenting it out the user makes sure access is restricted only to them.
+To demonstrate how access control changes user permitted actions, we will show how to manually edit the .acl.ttl file. To do this, one must navigate to the test_www directory (or the server that contains the Key files) and look for the correct file. After that in order to permit access to the files, the user must comment out the `acl:agentClass <http://xmlns.com/foaf/0.1/Agent> ;`. This expression gives everyone permission to access the key files and by commenting it out the user restricts access to only themselves.
 
 ```bash
 @prefix acl: <http://www.w3.org/ns/auth/acl#> . 
@@ -273,7 +273,7 @@ To demonstrate how access control changes user permitted actions, we will show h
 
 This allows the user to manipulate access control by simply commenting out `acl:agent [ cert:key <publicKey#key> ];` 
 
-After that, the access to the Key files specified will be restricted. And therefore they will not be usable via the symbolic link created earlier. 
+Doing so will make access to the key files be restricted. And therefore they will not be usable via the symbolic link created earlier. 
 
 If one now restarts the server and attempts to access the files, via curl for example, they will be presented with the following error message: 
 
